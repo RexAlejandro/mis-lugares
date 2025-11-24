@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.mislugares">
+
+    <!-- ✅ Permisos actualizados -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- ✅ Permisos de almacenamiento (modernos para Android 13+) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
+    <application
+        android:name="com.example.mislugares.Aplicacion"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!-- ✅ Activity principal con exported obligatorio -->
+        <activity
+            android:name="com.example.mislugares.presentacion.MainActivity"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ✅ Otras actividades sin intent-filter no requieren exported -->
+        <activity
+            android:name="com.example.mislugares.presentacion.AcercaDeActivity"
+            android:label="Acerca de ..."
+            android:theme="@style/Theme.AppCompat.Light.Dialog" />
+
+        <activity
+            android:name="com.example.mislugares.presentacion.VistaLugarActivity"
+            android:label="Vista Lugar" />
+
+        <activity
+            android:name="com.example.mislugares.presentacion.EdicionLugarActivity"
+            android:label="Edición Lugar" />
+
+        <activity
+            android:name="com.example.mislugares.presentacion.PreferenciasActivity"
+            android:label="Preferencias" />
+
+        <activity
+            android:name="com.example.mislugares.presentacion.MapaActivity"
+            android:screenOrientation="portrait" />
+
+        <!-- ✅ FileProvider actualizado -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.mislugares.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- ✅ API Key de Google Maps -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="@string/google_maps_key" />
+
+        <!-- ✅ Librería legacy opcional -->
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+    </application>
+</manifest>

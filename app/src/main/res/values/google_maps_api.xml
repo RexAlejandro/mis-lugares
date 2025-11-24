@@ -1,0 +1,6 @@
+<resources>
+    <!-- Clave de API de Google Maps (modo debug) -->
+    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">
+        TU_API_KEY_DEBUG_AQUI
+    </string>
+</resources>
